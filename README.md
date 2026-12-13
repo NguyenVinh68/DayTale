@@ -1,5 +1,7 @@
 # DayTale — Mỗi ngày là một câu chuyện
 
+**Demo:** https://daytale-five.vercel.app
+
 Phiên bản lấy cảm hứng từ DailyFlow, kể việc quản lý lịch trình như một câu chuyện trong ngày:
 bầu trời đổi từ bình minh → đêm khi cuộn, mỗi việc là một "chương", mỗi việc xong thành một vì sao.
 
