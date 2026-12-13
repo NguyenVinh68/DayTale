@@ -1,27 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Icon } from "./Icon";
-
-type Mode = "focus" | "short" | "long";
-interface TimerState { mode: Mode; seconds: number; running: boolean; endsAt: number | null; cycle: number }
+import { LONG_EVERY, MINUTES, advance, finishMessage, fresh, pause as pauseState, restore, secondsLeft, start as startState, total as totalOf, type Mode, type TimerState } from "./focusTimerLogic";
 
 const KEY = "daytale-focus-v1";
-const MINUTES: Record<Mode, number> = { focus: 25, short: 5, long: 15 };
 const LABEL: Record<Mode, string> = { focus: "Lặn sâu", short: "Nghỉ ngắn", long: "Nghỉ dài" };
-const fresh = (mode: Mode, cycle = 0): TimerState => ({ mode, seconds: MINUTES[mode] * 60, running: false, endsAt: null, cycle });
 
 function load(): TimerState {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return fresh("focus");
-    const s = JSON.parse(raw) as TimerState;
-    if (!(s.mode in MINUTES) || !Number.isFinite(s.seconds)) return fresh("focus");
-    // Khôi phục theo mốc thời gian: tải lại trang không làm lệch đồng hồ
-    if (s.running && s.endsAt) s.seconds = Math.max(0, Math.ceil((s.endsAt - Date.now()) / 1000));
-    return s;
-  } catch {
-    return fresh("focus");
-  }
+  let raw: string | null = null;
+  try { raw = localStorage.getItem(KEY); } catch { /* localStorage bị chặn: bắt đầu phiên mới */ }
+  // Khôi phục theo mốc thời gian: tải lại trang không làm lệch đồng hồ
+  return restore(raw, Date.now());
 }
 
 /** Tiếng chuông nhẹ bằng Web Audio — không cần file âm thanh */
@@ -46,49 +35,48 @@ function chime() {
 
 export function FocusTimer({ chapter, onFinish }: { chapter: string | null; onFinish: (msg: string) => void }) {
   const [s, setS] = useState<TimerState>(load);
-  const finishRef = useRef(onFinish);
-  finishRef.current = onFinish;
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* bỏ qua */ }
   }, [s]);
 
+  // Effect event luôn thấy state và onFinish mới nhất mà không làm effect đồng hồ khởi động lại khi component cha render.
+  // Chuông và thông báo nằm ở đây, ngoài hàm cập nhật state: StrictMode có thể gọi hàm cập nhật hai lần.
+  const finish = useEffectEvent((endsAt: number) => {
+    if (!s.running || s.endsAt !== endsAt) return; // phiên này đã kết thúc hoặc đã bị dừng/đặt lại
+    const next = advance(s);
+    setS(next);
+    chime();
+    onFinish(finishMessage(s, next));
+  });
+
   useEffect(() => {
-    if (!s.running || !s.endsAt) return;
+    if (!s.running || s.endsAt === null) return;
     const endsAt = s.endsAt;
+    const mode = s.mode;
     const id = window.setInterval(() => {
-      const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      const left = secondsLeft(endsAt, Date.now(), mode);
       if (left > 0) {
-        setS((c) => (c.seconds === left ? c : { ...c, seconds: left }));
+        setS((c) => (c.endsAt !== endsAt || c.seconds === left ? c : { ...c, seconds: left }));
         return;
       }
       window.clearInterval(id);
-      chime();
-      setS((c) => {
-        if (c.mode === "focus") {
-          const cycle = c.cycle + 1;
-          const next: Mode = cycle % 4 === 0 ? "long" : "short";
-          finishRef.current(`Xong một phiên lặn sâu! Nghỉ ${MINUTES[next]} phút nhé.`);
-          return fresh(next, cycle);
-        }
-        finishRef.current("Hết giờ nghỉ — quay lại câu chuyện thôi.");
-        return fresh("focus", c.cycle);
-      });
+      finish(endsAt);
     }, 250);
     return () => window.clearInterval(id);
-  }, [s.running, s.endsAt]);
+  }, [s.running, s.endsAt, s.mode]);
 
-  const total = MINUTES[s.mode] * 60;
+  const total = totalOf(s.mode);
   const progress = 1 - s.seconds / total;
   const mm = String(Math.floor(s.seconds / 60)).padStart(2, "0");
   const ss = String(s.seconds % 60).padStart(2, "0");
   const R = 54;
   const C = 2 * Math.PI * R;
 
-  const start = () => setS((c) => ({ ...c, running: true, endsAt: Date.now() + c.seconds * 1000 }));
-  const pause = () => setS((c) => ({ ...c, running: false, endsAt: null }));
+  const start = () => { const now = Date.now(); setS((c) => startState(c, now)); };
+  const pause = () => { const now = Date.now(); setS((c) => pauseState(c, now)); };
   const reset = () => setS((c) => fresh(c.mode, c.cycle));
-  const skip = () => setS((c) => (c.mode === "focus" ? fresh((c.cycle + 1) % 4 === 0 ? "long" : "short", c.cycle + 1) : fresh("focus", c.cycle)));
+  const skip = () => setS(advance);
 
   return (
     <section className={`card focus-card mode-${s.mode}`} aria-labelledby="focus-h">
@@ -125,7 +113,7 @@ export function FocusTimer({ chapter, onFinish }: { chapter: string | null; onFi
                 {mm}:{ss}
               </motion.strong>
             </AnimatePresence>
-            <span>Phiên {s.cycle % 4 + 1}/4</span>
+            <span>Phiên {s.cycle % LONG_EVERY + 1}/{LONG_EVERY}</span>
           </div>
         </div>
         <p className="focus-chapter">
