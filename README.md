@@ -1,4 +1,4 @@
-# 🌌 DayTale – Lên kế hoạch mỗi ngày
+# DayTale – Lên kế hoạch mỗi ngày
 
 <p align="center">
   <strong>Viết từng chương · Tập trung theo phiên · Thắp sáng chòm sao</strong><br>
@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7">
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8">
+  <img src="https://img.shields.io/badge/React-19-149ECA" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6" alt="TypeScript 7">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF" alt="Vite 8">
   <img src="https://img.shields.io/badge/Storage-localStorage-7056A6" alt="Storage localStorage">
 </p>
 
-<p align="center"><a href="https://daytale-five.vercel.app"><strong>Xem bản demo ↗</strong></a></p>
+<p align="center"><a href="https://daytale-five.vercel.app"><strong>Xem bản demo</strong></a></p>
 
-## 📖 Giới thiệu
+## Giới thiệu
 
 DayTale gọi mỗi việc cần làm là một **chương**. Bạn có thể lên lịch theo ngày hoặc tuần, dành một phiên tập trung cho việc đang làm rồi đánh dấu hoàn thành. Mỗi chương đã xong thắp sáng thêm một ngôi sao trên bầu trời của ngày đó.
 
@@ -22,18 +22,18 @@ Khi bạn cuộn qua bốn chương mở đầu, bầu trời chuyển từ bìn
 
 > Bạn có thể dùng ngay mà không cần tài khoản. Lịch trên bản demo và lịch khi chạy ở máy cá nhân được lưu riêng.
 
-## 🧭 Mục lục
+## Mục lục
 
-- [Tính năng](#-tính-năng)
-- [Luồng lập kế hoạch](#-luồng-lập-kế-hoạch)
-- [Công nghệ](#-công-nghệ)
-- [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-- [Cài đặt và chạy](#-cài-đặt-và-chạy)
-- [Cấu hình và an toàn](#-cấu-hình-và-an-toàn)
-- [Giới hạn hiện tại](#-giới-hạn-hiện-tại)
-- [Tác giả](#-tác-giả)
+- [Tính năng](#tính-năng)
+- [Luồng lập kế hoạch](#luồng-lập-kế-hoạch)
+- [Công nghệ](#công-nghệ)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Cài đặt và chạy](#cài-đặt-và-chạy)
+- [Cấu hình và an toàn](#cấu-hình-và-an-toàn)
+- [Giới hạn hiện tại](#giới-hạn-hiện-tại)
+- [Tác giả](#tác-giả)
 
-## ✨ Tính năng
+## Tính năng
 
 | Khu vực | Chức năng |
 | --- | --- |
@@ -44,7 +44,7 @@ Khi bạn cuộn qua bốn chương mở đầu, bầu trời chuyển từ bìn
 | Tập trung | Chạy, tạm dừng và tiếp tục phiên làm việc. Có chuông báo khi hết giờ |
 | Chòm sao | Hiển thị một trong 12 chòm sao hoàng đạo và thắp sáng các sao theo tiến độ |
 
-### 🔄 Luồng lập kế hoạch
+### Luồng lập kế hoạch
 
 1. Chọn ngày trong tuần và thêm một chương, chẳng hạn “Ôn bài lúc 19 giờ”.
 2. Mở đồng hồ **Lặn sâu** để bắt đầu phiên tập trung 25 phút.
@@ -54,14 +54,14 @@ Khi bạn cuộn qua bốn chương mở đầu, bầu trời chuyển từ bìn
 
 Đồng hồ lưu mốc kết thúc của phiên đang chạy. Khi bạn tải lại trang, DayTale dùng mốc này và giờ hiện tại để tính thời gian còn lại.
 
-## 🧰 Công nghệ
+## Công nghệ
 
 - **React 19 và TypeScript** quản lý lịch, bộ lọc và trạng thái của đồng hồ.
 - **Motion và CSS** điều khiển bầu trời khi cuộn và chuyển cảnh.
 - **Web Audio API** tạo tiếng chuông ngay trong trình duyệt.
 - **Vite 8, Oxlint và Node.js Test Runner** phục vụ phát triển, kiểm tra mã và chạy kiểm thử.
 
-## 🗂 Cấu trúc thư mục
+## Cấu trúc thư mục
 
 ~~~text
 DayTale/
@@ -80,7 +80,7 @@ DayTale/
 └── package.json
 ~~~
 
-## 🚀 Cài đặt và chạy
+## Cài đặt và chạy
 
 ### Yêu cầu
 
@@ -113,21 +113,21 @@ npm run preview
 
 `npm test` kiểm tra logic đồng hồ bằng thời gian giả lập. Vite tạo bản tĩnh trong `dist/` khi chạy `npm run build`.
 
-## ⚙ Cấu hình và an toàn
+## Cấu hình và an toàn
 
 - Dự án chạy hoàn toàn trên trình duyệt, không cần tệp `.env` hay máy chủ cơ sở dữ liệu.
 - `daytale-tasks-v1` lưu lịch và `daytale-focus-v1` lưu phiên tập trung trong `localStorage`.
 - Tránh ghi thông tin nhạy cảm nếu dùng chung hồ sơ trình duyệt. Xóa dữ liệu trang có thể làm mất cả lịch và phiên đang chạy.
 - Bật chế độ giảm chuyển động của hệ điều hành nếu bạn muốn giảm hiệu ứng cuộn.
 
-## 🧩 Giới hạn hiện tại
+## Giới hạn hiện tại
 
 - Lịch chưa đồng bộ giữa thiết bị hoặc trình duyệt. Chế độ riêng tư có thể chặn lưu dữ liệu.
 - Trình duyệt có thể yêu cầu tương tác với trang trước khi phát chuông.
 - Kiểm thử tự động hiện tập trung vào đồng hồ. Phần lịch và hiệu ứng vẫn cần kiểm tra trực tiếp.
 - Tọa độ sao J2000 đã được làm tròn. Thông điệp mỗi ngày chỉ mang tính gợi ý.
 
-## 👤 Tác giả
+## Tác giả
 
 **Nguyễn Quang Vinh** · [GitHub](https://github.com/NguyenVinh68)
 
